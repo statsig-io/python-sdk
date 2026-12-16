@@ -2,10 +2,19 @@ import json
 import unittest
 from uuid import uuid4
 from user_agents import parse
-import semver
 
 from statsig import StatsigUser
 from statsig.statsig_environment_tier import StatsigEnvironmentTier
+
+
+class _Version:
+    """A non-string version object, like semver.VersionInfo, that serializes via str()."""
+
+    def __init__(self, version):
+        self._version = version
+
+    def __str__(self):
+        return self._version
 
 
 class TestStatsigUser(unittest.TestCase):
@@ -51,7 +60,7 @@ class TestStatsigUser(unittest.TestCase):
         id = uuid4()
         ua_string = 'Mozilla/5.0 (iPhone; CPU iPhone OS 5_1 like Mac OS X) AppleWebKit/534.46 (KHTML, like Gecko) Version/5.1 Mobile/9B179 Safari/7534.48.3'
         user_agent = parse(ua_string)
-        ver = semver.VersionInfo.parse('1.22.3')
+        ver = _Version('1.22.3')
         user = StatsigUser(
             user_id=id,
             email="jkw+123@statsig.com",

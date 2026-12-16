@@ -14,7 +14,7 @@ with open(
 ) as r:
     README = r.read()
 
-test_deps = ["requests", "user_agents", "semver"]
+test_deps = ["requests", "user_agents"]
 extras = {
     "test": test_deps,
 }
@@ -37,14 +37,17 @@ setup(
         "Topic :: Software Development :: Libraries",
     ],
     install_requires=[
-        "requests",
+        # Patched minimums for each Python version; newer releases drop older Pythons.
+        'requests>=2.33.0; python_version >= "3.10"',
+        'requests>=2.32.4; python_version >= "3.8" and python_version < "3.10"',
+        'requests>=2.31.0; python_version < "3.8"',
         "ua_parser",
         "ip3country",
         "grpcio",
         "protobuf",
         "ijson",
         "typing-extensions",
-        "brotli",
+        "brotli>=1.2.1",
     ],
     tests_require=test_deps,
     extras_require=extras,
