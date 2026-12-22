@@ -9,8 +9,17 @@ on:
 
 jobs:
   run:
-    if: startsWith(github.head_ref, 'releases/') || github.event_name == 'release'
+    if: startsWith(github.head_ref, 'releases/')
     runs-on: blacksmith-2vcpu-ubuntu-2404
+    steps:
+      - uses: statsig-io/statsig-publish-sdk-action@04d21a10fb5692b28d19a4b974ea323ddd3d92bf # v2.0.1
+        with:
+          kong-private-key: ${{ secrets.KONG_GH_APP_PRIVATE_KEY }}
+
+  publish:
+    if: github.event_name == 'release' && github.repository == 'statsig-io/python-sdk'
+    runs-on: blacksmith-2vcpu-ubuntu-2404
+    environment: release
     steps:
       - uses: statsig-io/statsig-publish-sdk-action@04d21a10fb5692b28d19a4b974ea323ddd3d92bf # v2.0.1
         with:
